@@ -42,7 +42,7 @@ reference forms are documented in [configuration.md](configuration.md#group-refe
 The terminal title always starts with `[<workspace>] <session-id>`, and titles set
 by programs inside the session are appended after it, e.g.
 `[my-workspace] 1b2c… : ✳ Claude Code`. Your previous title comes back when the
-shell exits. (On Windows only the initial title is set.)
+shell exits.
 
 ## `massrepo list [workspace]`
 
