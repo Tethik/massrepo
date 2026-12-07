@@ -164,14 +164,10 @@ func (m *Manager) Shell(ctx context.Context, workspaceName string, repos []strin
 		fmt.Print(welcomeBanner(cfg))
 		_ = markWelcomeShown(cfg.WorkDir) // best-effort; don't block the shell
 	}
-	restoreTitle := setTerminalTitle(workspaceName + "/" + s.ID)
+	title := sessionTitle(workspaceName, s.ID)
+	restoreTitle := setTerminalTitle(title)
 	defer restoreTitle()
-	cmd := exec.CommandContext(ctx, "docker", "exec", "-it",
-		containerName(workspaceName, s.ID), shell)
-	cmd.Stdin = os.Stdin
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	return s.ID, cmd.Run()
+	return s.ID, m.attachShell(ctx, containerName(workspaceName, s.ID), shell, title)
 }
 
 // setTerminalTitle pushes the current title onto the xterm title stack and

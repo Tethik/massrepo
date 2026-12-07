@@ -39,6 +39,11 @@ massrepo shell my-workspace org/my-repo --shell /bin/sh
 Repos are mounted inside the container at `/workspace/<org>/<repo>`. Group
 reference forms are documented in [configuration.md](configuration.md#group-references).
 
+The terminal title always starts with `[<workspace>] <session-id>`, and titles set
+by programs inside the session are appended after it, e.g.
+`[my-workspace] 1b2c… : ✳ Claude Code`. Your previous title comes back when the
+shell exits. (On Windows only the initial title is set.)
+
 ## `massrepo list [workspace]`
 
 List sessions, optionally filtered to a single workspace.
